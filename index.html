@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <section class="balance-section">
+      <div class="balance-card-inner">
+        <div class="balance-top-row">
+          <span class="balance-label">TOTAL BALANCE</span>
+          <span class="balance-wallet-icon">💳</span>
+        </div>
+        <span id="total-balance">$0.00</span>
+        <hr class="balance-divider" />
+        <div class="spending-limit-controls">
+          <input type="number" id="spending-limit-input" placeholder="Set budget limit…" min="0.01" step="0.01" />
+          <button id="save-limit-btn">Save</button>
+          <p id="limit-error" class="hidden" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <button id="toggle-summary-btn">📅 Monthly Summary</button>
+
+    <section class="summary-section hidden">
+      <div class="summary-nav">
+        <button id="prev-month-btn">&lsaquo; Prev</button>
+        <span id="summary-month-label"></span>
+        <button id="next-month-btn">Next &rsaquo;</button>
+      </div>
+      <p id="summary-total"></p>
+      <ul id="summary-breakdown"></ul>
+    </section>
+
+    <section class="categories-section">
+      <h2>Custom Categories</h2>
+      <div class="category-input-group">
+        <input type="text" id="custom-category-input" placeholder="New category name" />
+        <button id="add-category-btn">Add</button>
+      </div>
+      <p id="category-error" class="hidden" role="alert"></p>
+      <ul id="custom-category-list"></ul>
+    </section>
+
+    <section class="form-section">
+      <form id="transaction-form" novalidate>
+        <div class="form-group">
+          <label for="item-name">📝 Item Name</label>
+          <input type="text" id="item-name" name="item-name" placeholder="e.g. Coffee" />
+        </div>
+        <div class="form-group">
+          <label for="amount">💰 Amount</label>
+          <input type="number" id="amount" name="amount" placeholder="e.g. 4.50" min="0.01" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label for="category">🏷️ Category</label>
+          <select id="category" name="category">
+            <option value="">-- Select --</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+        </div>
+        <p id="form-error" class="hidden" role="alert"></p>
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Transactions</h2>
+      <div class="sort-controls">
+        <label for="sort-select">Sort by:</label>
+        <select id="sort-select">
+          <option value="date-desc">Date: Newest First</option>
+          <option value="date-asc">Date: Oldest First</option>
+          <option value="amount-asc">Amount: Low to High</option>
+          <option value="amount-desc">Amount: High to Low</option>
+          <option value="category-asc">Category: A–Z</option>
+        </select>
+      </div>
+      <ul id="transaction-list"></ul>
+    </section>
+
+    <section class="chart-section">
+      <h2>Spending by Category</h2>
+      <canvas id="spending-chart"></canvas>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
